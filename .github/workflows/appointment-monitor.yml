@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "30 6 * * *"
   workflow_dispatch:
+    inputs:
+      send_test_notification:
+        description: "Send an ntfy test notification"
+        required: true
+        default: "true"
+        type: boolean
 
 jobs:
   check:
@@ -19,3 +25,5 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run check
+        env:
+          TEST_NOTIFICATION: ${{ inputs.send_test_notification || 'false' }}

@@ -55,6 +55,13 @@ const context = await browser.newContext({ locale: "nl-NL" });
 const page = await context.newPage();
 
 try {
+  if (process.env.TEST_NOTIFICATION === "true") {
+    await sendPush(
+      "Den Haag monitor test",
+      "GitHub Actions successfully ran the Den Haag appointment monitor."
+    );
+  }
+
   await page.goto(URL, { waitUntil: "networkidle", timeout: 45_000 });
   await page.getByRole("button", { name: "Volgende stap" }).click();
   await page.getByRole("textbox", { name: "Dag" }).waitFor({ timeout: 45_000 });
